@@ -73,8 +73,8 @@ personaje evidence <CHARACTER> [--project <dir>] [--json]
 ```
 
 Everything the screenplays say about one CAST.md member, each item with its
-source. The text output gives the tier (the CAST.md `role` when set,
-otherwise computed from dialogue and scene share), the accent and where it
+source. The text output gives the tier, `principal` or `minor` (the CAST.md
+`role` when set, otherwise computed from dialogue and scene share), the accent and where it
 came from, then the items grouped by kind (dialogue, introductions, group
 statements), each quoted with `<episode> sc <n>`.
 

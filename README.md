@@ -14,7 +14,7 @@ Each `personaje` command produces one file in a character's `.dossier` bundle an
 > report on the CAST.md discovery writer ([REQUIREMENTS.md](REQUIREMENTS.md)
 > §7.1), `personaje number-scenes` and `personaje evidence`. The rest is requirements only.
 >
-> Requires SwiftReparto 0.4.0 (`canonicalName`, `lineCount`).
+> Requires SwiftReparto 0.5.0 (`canonicalName`, `lineCount`, `CastRole.isPrincipal`).
 
 ## `personaje cast-discover`
 

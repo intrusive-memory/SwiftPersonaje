@@ -98,7 +98,8 @@ struct SummaryTraceabilityTests {
 
   @Test("Plural and verb endings match their stems")
   func stems() {
-    #expect(SummaryTraceability.words(in: "counts counted counting") == ["count", "count", "count"])
+    #expect(
+      SummaryTraceability.words(in: "counts counted counting") == ["count", "count", "count"])
     #expect(SummaryTraceability.words(in: "the and was") == [])
   }
 }

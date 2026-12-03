@@ -25,7 +25,8 @@ struct BaselineFormatTests {
       ])
     #expect(
       facts.map(\.statement) == [
-        "Wren notices the lamp is out.", "Wren trusts counting.", "Wren counts.", "Wren expects post.",
+        "Wren notices the lamp is out.", "Wren trusts counting.", "Wren counts.",
+        "Wren expects post.",
         "Wren's father kept the light.",
       ])
   }
@@ -40,7 +41,8 @@ struct BaselineFormatTests {
         FACT: Wren counts things.
         QUOTE: I count.
         """)
-    #expect(facts.map(\.statement) == ["Wren notices the lamp has been dark.", "Wren counts things."])
+    #expect(
+      facts.map(\.statement) == ["Wren notices the lamp has been dark.", "Wren counts things."])
     #expect(facts.map(\.quote) == ["The lamp's been dark three nights running", "I count."])
   }
 
@@ -160,7 +162,9 @@ struct BrujaResponseTests {
   @Test("A thinking block is removed, closed or left open at the end")
   func thinkingIsRemoved() {
     #expect(BrujaGenerator.withoutThinking("<think>hmm\nok</think>\nNONE") == "NONE")
-    #expect(BrujaGenerator.withoutThinking("\"I count.\" -> Wren counts.<think>more") == "\"I count.\" -> Wren counts.")
+    #expect(
+      BrujaGenerator.withoutThinking("\"I count.\" -> Wren counts.<think>more")
+        == "\"I count.\" -> Wren counts.")
     #expect(BrujaGenerator.withoutThinking("NONE") == "NONE")
   }
 }
@@ -171,8 +175,10 @@ struct BaselineComparisonFixTests {
   @Test("A quote repeated in one response is kept once, with its first statement")
   func repeatedQuotesAreKeptOnce() throws {
     // As Qwen3.5-9B looped under greedy decoding.
-    let looped = Array(repeating: "\"MITCH... ordering one for BILLY.\" -> Mitch orders for Billy.", count: 5)
-      .joined(separator: "\n")
+    let looped = Array(
+      repeating: "\"MITCH... ordering one for BILLY.\" -> Mitch orders for Billy.", count: 5
+    )
+    .joined(separator: "\n")
     let facts = try BaselineFormat.facts(
       in: looped + "\n\"I count.\" -> Wren counts.\n\"i count.\" -> Wren counts again.")
     #expect(facts.map(\.quote) == ["ordering one for BILLY.", "I count."])
@@ -224,9 +230,10 @@ struct BaselineComparisonFixTests {
             "Mitch is a photojournalist. He lives in San Francisco. He likes puzzles. He drinks martinis.",
           factIDs: ["f1"])
       ])
-    #expect(long.sentences.map(\.text) == [
-      "Mitch is a photojournalist.", "He lives in San Francisco.", "He likes puzzles.",
-    ])
+    #expect(
+      long.sentences.map(\.text) == [
+        "Mitch is a photojournalist.", "He lives in San Francisco.", "He likes puzzles.",
+      ])
     #expect(long.sentences.allSatisfy { $0.factIDs == ["f1"] })
     #expect(long.returnedSentenceCount == 4)
 

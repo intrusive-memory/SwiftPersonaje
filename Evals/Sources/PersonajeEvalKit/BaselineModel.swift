@@ -80,11 +80,14 @@ public enum BaselineFormat {
       }
     }
 
-    let parsed = arrows + blocks.compactMap { block -> (statement: String, quote: String)? in
-      guard !block.statement.isEmpty, let quote = quote(in: block.lines, statement: block.statement)
-      else { return nil }
-      return (block.statement, quote)
-    }
+    let parsed =
+      arrows
+      + blocks.compactMap { block -> (statement: String, quote: String)? in
+        guard !block.statement.isEmpty,
+          let quote = quote(in: block.lines, statement: block.statement)
+        else { return nil }
+        return (block.statement, quote)
+      }
     // A small model under greedy decoding can loop, writing one quote over
     // and over (Qwen3.5-9B wrote one 164 times in a single scene): each quote
     // is kept once per response, with its first statement.

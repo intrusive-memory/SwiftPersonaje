@@ -76,20 +76,20 @@ overrides.
 ## Cast and tiers
 
 CAST.md lists all nine speaking members; no `voicePrompt` anywhere. 31 dialogue
-blocks and 11 scenes in total. Major: at least 8% of blocks (≥ 2.48, so 3 or
+blocks and 11 scenes in total. Principal: at least 8% of blocks (≥ 2.48, so 3 or
 more) or at least 15% of scenes (≥ 1.65, so 2 or more).
 
 | Member | Blocks | Scenes (episode: SN-1) | Computed tier | CAST.md `role` |
 |--------|-------:|------------------------|---------------|----------------|
-| CONSTABLE | 5 | 01: 1; 02: 0A, 2B, 3 (4) | major | — |
-| FERRYMAN | 3 | 01: 1; 02: 2 (2) | major | — |
-| MARA | 5 | 01: 2, 4; 02: 1, 3 (4) | major | — |
-| NARRATOR | 5 | 01: 1, 2, 3; 02: 1A, 2A (5) | major | — |
+| CONSTABLE | 5 | 01: 1; 02: 0A, 2B, 3 (4) | principal | — |
+| FERRYMAN | 3 | 01: 1; 02: 2 (2) | principal | — |
+| MARA | 5 | 01: 2, 4; 02: 1, 3 (4) | principal | — |
+| NARRATOR | 5 | 01: 1, 2, 3; 02: 1A, 2A (5) | principal | — |
 | NED | 2 | 01: 3 (1) | minor | — |
-| ODILE | 3 | 02: 0A, 2 (2) | major | — |
-| PIP | 3 | 01: 3; 02: 2B (2) | major | — |
-| TOBY | 1 | 01: 3 (1) | minor | `supporting` (wins: reported tier is major) |
-| WICK | 4 | 01: 4; 02: 1, 1A (3) | major | — |
+| ODILE | 3 | 02: 0A, 2 (2) | principal | — |
+| PIP | 3 | 01: 3; 02: 2B (2) | principal | — |
+| TOBY | 1 | 01: 3 (1) | minor | `supporting` (wins: reported tier is principal) |
+| WICK | 4 | 01: 4; 02: 1, 1A (3) | principal | — |
 
 ## Every dialogue block
 

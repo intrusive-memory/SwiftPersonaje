@@ -14,7 +14,8 @@ import PackageDescription
 //
 // SwiftReparto 0.2.0 carries `canonicalName`, which the discovery writer
 // needs (RP-P9); 0.4.0 carries `CastMember.lineCount`, which `merging(_:)`
-// replaces rather than gap-fills (RP-P10), and `CastDocument.castVersion`.
+// replaces rather than gap-fills (RP-P10), and `CastDocument.castVersion`;
+// 0.5.0 carries `CastRole.isPrincipal` (UD32), which the tier rule uses.
 
 let package = Package(
   name: "SwiftPersonaje",
@@ -34,11 +35,11 @@ let package = Package(
   ],
   dependencies: [
     .package(
-      url: "https://github.com/intrusive-memory/SwiftReparto.git", .upToNextMajor(from: "0.4.0")),
+      url: "https://github.com/intrusive-memory/SwiftReparto.git", .upToNextMajor(from: "0.5.0")),
     .package(
       url: "https://github.com/intrusive-memory/SwiftCompartido.git", .upToNextMajor(from: "7.4.0")),
     .package(
-      url: "https://github.com/intrusive-memory/SwiftProyecto.git", .upToNextMajor(from: "5.5.1")),
+      url: "https://github.com/intrusive-memory/SwiftProyecto.git", .upToNextMajor(from: "5.5.2")),
     .package(url: "https://github.com/apple/swift-argument-parser", .upToNextMajor(from: "1.8.2")),
   ],
   targets: [

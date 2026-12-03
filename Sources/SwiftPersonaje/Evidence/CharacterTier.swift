@@ -1,23 +1,59 @@
 import Foundation
 import SwiftReparto
 
-/// A character's tier as the evidence reports it (VE-6, UD19): `major` or
+/// A character's tier as the evidence reports it (VE-6, UD19): `principal` or
 /// `minor`. The tier is reported only; nothing here writes it to `CAST.md`.
+///
+/// "Principal" replaces the older "major" wording (UD32). The raw value and
+/// the encoded form are `"principal"`; decoding, and ``init(rawValue:)``,
+/// still accept the old `"major"` so stored data keeps working.
 public enum CharacterTier: String, Sendable, Equatable, Hashable, Codable, CaseIterable {
-  case major
+  case principal
   case minor
 
-  /// A member is major when they speak in at least this percentage of all
-  /// dialogue blocks.
+  /// The old name for ``principal``.
+  ///
+  /// A static property, not an enum case: `== .major` and `case .major:`
+  /// still compile, but a `switch` that names `.major` instead of
+  /// `.principal` is no longer exhaustive without a `default`.
+  @available(*, deprecated, renamed: "principal")
+  public static var major: CharacterTier { .principal }
+
+  /// The tier for `rawValue`: `"principal"`, `"minor"`, or the old
+  /// `"major"` (read as ``principal``).
+  public init?(rawValue: String) {
+    switch rawValue {
+    case "principal", "major": self = .principal
+    case "minor": self = .minor
+    default: return nil
+    }
+  }
+
+  /// Decodes `"principal"`, `"minor"`, or the old `"major"` (as
+  /// ``principal``). Encoding always writes the raw value, `"principal"`.
+  public init(from decoder: any Decoder) throws {
+    let container = try decoder.singleValueContainer()
+    let rawValue = try container.decode(String.self)
+    guard let tier = CharacterTier(rawValue: rawValue) else {
+      throw DecodingError.dataCorruptedError(
+        in: container, debugDescription: "Unknown character tier: \(rawValue)")
+    }
+    self = tier
+  }
+
+  /// A member is principal when they speak in at least this percentage of
+  /// all dialogue blocks.
   public static let blockPercentThreshold = 8
-  /// A member is major when they appear in at least this percentage of scenes.
+  /// A member is principal when they appear in at least this percentage of
+  /// scenes.
   public static let scenePercentThreshold = 15
 
   /// The tier for the given counts.
   ///
-  /// An existing `CAST.md` `role` wins: a major role (`lead`, `supporting`,
-  /// `guest`, `narrator`; SwiftReparto's `CastRole.isMajor`) reports major,
-  /// any other role reports minor. Without a role, a member is major when
+  /// An existing `CAST.md` `role` wins: a principal role (`lead`,
+  /// `supporting`, `guest`, `narrator`, `costar`; SwiftReparto's
+  /// `CastRole.isPrincipal`) reports principal, any other role (`underfive`,
+  /// `background`) reports minor. Without a role, a member is principal when
   /// they have at least 8% of all dialogue blocks or appear in at least 15%
   /// of scenes. Both comparisons are exact integer arithmetic
   /// (`blocks * 100 >= total * 8`), so the boundaries don't depend on
@@ -35,12 +71,12 @@ public enum CharacterTier: String, Sendable, Equatable, Hashable, Codable, CaseI
     memberBlocks: Int, totalBlocks: Int, memberScenes: Int, totalScenes: Int,
     castRole: CastRole? = nil
   ) -> CharacterTier {
-    if let castRole { return castRole.isMajor ? .major : .minor }
+    if let castRole { return castRole.isPrincipal ? .principal : .minor }
     let manyBlocks =
       memberBlocks > 0 && memberBlocks * 100 >= totalBlocks * blockPercentThreshold
     let manyScenes =
       memberScenes > 0 && memberScenes * 100 >= totalScenes * scenePercentThreshold
-    return (manyBlocks || manyScenes) ? .major : .minor
+    return (manyBlocks || manyScenes) ? .principal : .minor
   }
 }
 

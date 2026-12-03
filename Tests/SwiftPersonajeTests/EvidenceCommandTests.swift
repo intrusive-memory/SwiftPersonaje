@@ -62,10 +62,10 @@ struct EvidenceCommandTests {
     let tobyReport = try JSONDecoder().decode(
       EvidenceCommand.Report.self, from: Data(toby.output.utf8))
     #expect(tobyReport.role == "supporting")
-    #expect(tobyReport.tier == .major)
+    #expect(tobyReport.tier == .principal)
 
     let text = try await run(["TOBY"])
-    #expect(text.output.contains("Tier: major (CAST.md role: supporting)"))
+    #expect(text.output.contains("Tier: principal (CAST.md role: supporting)"))
 
     let mara = try await run(["MARA"])
     #expect(mara.output.contains("(computed)"))

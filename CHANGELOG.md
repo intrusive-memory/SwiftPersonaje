@@ -10,6 +10,23 @@ All notable changes to SwiftPersonaje are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **`CharacterTier.major` is now `CharacterTier.principal`** (UD32: "principal"
+  replaces both meanings of "major"). The raw value, the encoded form, and the
+  `tier` in `personaje evidence` output (`--json` and the `Tier:` text line)
+  are now `principal`. Decoding and `init(rawValue:)` still accept `"major"`.
+- A CAST.md `role` decides the tier through SwiftReparto's
+  `CastRole.isPrincipal`, so `costar` now reports `principal` (it reported
+  minor before). Thresholds are unchanged (8% of blocks, 15% of scenes).
+- SwiftReparto floor raised to 0.5.0.
+
+### Deprecated
+
+- `CharacterTier.major`: a static alias for `.principal`. `== .major` and
+  `case .major:` still compile, with a warning; a `switch` that names `.major`
+  instead of `.principal` needs a `default` to stay exhaustive.
+
 ## [0.3.0] - 2026-11-18
 
 ### Added

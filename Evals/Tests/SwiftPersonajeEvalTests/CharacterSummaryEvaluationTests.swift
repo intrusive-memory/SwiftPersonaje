@@ -124,7 +124,8 @@ struct CharacterSummaryEvaluationTests {
     ])
 
     let report = EvalReport(
-      model: BaselinePipeline.describe(configuration.model), project: configuration.project.lastPathComponent,
+      model: BaselinePipeline.describe(configuration.model),
+      project: configuration.project.lastPathComponent,
       scores: await log.scores, runs: await log.runs)
     let reportURL = try report.write(to: configuration.reports)
     let frameworkURL = try result.saveJSON(

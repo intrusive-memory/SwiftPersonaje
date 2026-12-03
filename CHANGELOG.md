@@ -10,6 +10,8 @@ All notable changes to SwiftPersonaje are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-03
+
 ### Changed
 
 - **`CharacterTier.major` is now `CharacterTier.principal`** (UD32: "principal"
@@ -19,7 +21,7 @@ All notable changes to SwiftPersonaje are recorded here. The format follows
 - A CAST.md `role` decides the tier through SwiftReparto's
   `CastRole.isPrincipal`, so `costar` now reports `principal` (it reported
   minor before). Thresholds are unchanged (8% of blocks, 15% of scenes).
-- SwiftReparto floor raised to 0.5.0.
+- SwiftReparto floor raised to 0.5.0; SwiftProyecto floor to 5.5.2.
 
 ### Deprecated
 

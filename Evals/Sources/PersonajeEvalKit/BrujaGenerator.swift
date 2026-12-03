@@ -38,7 +38,8 @@ public enum BrujaGeneratorError: Error, CustomStringConvertible {
 
   public var description: String {
     switch self {
-    case .noModel: return "MODEL=bruja: needs a model id, e.g. bruja:mlx-community/Qwen3.5-9B-MLX-4bit"
+    case .noModel:
+      return "MODEL=bruja: needs a model id, e.g. bruja:mlx-community/Qwen3.5-9B-MLX-4bit"
     }
   }
 }

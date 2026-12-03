@@ -46,7 +46,8 @@ struct QuoteVerifierTests {
   func curlyAndStraightQuotes() async throws {
     #expect(try await verify("You're imagining things", Self.lamp, "1").isVerified)
     #expect(try await verify("“Nothing for the lighthouse,” she says.", Self.lamp, "3").isVerified)
-    #expect(try await verify("\"Nothing for the lighthouse,\" she says.", Self.lamp, "3").isVerified)
+    #expect(
+      try await verify("\"Nothing for the lighthouse,\" she says.", Self.lamp, "3").isVerified)
   }
 
   @Test("Single and double quotation marks match each other")
